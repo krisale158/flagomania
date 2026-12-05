@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Флагомания — кругосветка для Кати ✈</title>
+<meta name="theme-color" content="#3570D7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://flagcdn.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/katya.webp">
+<style>
+:root{
+  --blue:#3570D7;--blue2:#6DA2FF;--coral:#FF585D;--coral-d:#E8434A;--aqua:#8CF1FF;--sun:#FFC93C;
+  --mint:#18B985;--cream:#FBF8F2;--paper:#FFFDF9;--ink:#14244A;--muted:#55607E;--line:#E4E8F2;
+  --r-lg:28px;--r-md:18px;--r-sm:12px;
+  --shadow:0 24px 60px rgba(20,36,74,.22);
+  --display:'Unbounded','Trebuchet MS',sans-serif;--text:'Nunito','Segoe UI',Arial,sans-serif;
+  --demo-h:0px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--text);color:var(--ink);min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(180deg,#2F63C8 0%,#4F8BF0 30%,#86B8FF 58%,#CFE7FF 80%,var(--cream) 100%) fixed;
+  padding-top:var(--demo-h)}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* ── небо ── */
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sky .route{position:absolute;inset:0;width:100%;height:100%}
+.cloud{position:absolute;background:#fff;border-radius:999px;opacity:.75;filter:blur(1px);animation:drift linear infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:55%;height:160%;left:15%;top:-70%}
+.cloud::after{width:40%;height:130%;right:12%;top:-45%}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.plane{position:absolute;font-size:28px;offset-path:path("M -60 520 C 300 380, 520 180, 900 220 S 1500 120, 1800 40");animation:fly 26s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+@keyframes fly{from{offset-distance:0%}to{offset-distance:100%}}
+
+/* ── шапка ── */
+.top{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:min(1040px,calc(100% - 24px));margin:14px auto 0;padding:10px 12px 10px 18px;border-radius:20px;
+  background:rgba(255,255,255,.16);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--coral);box-shadow:0 6px 16px rgba(255,88,93,.45)}
+.logo small{display:block;font-family:var(--text);font-weight:700;font-size:12px;opacity:.85;letter-spacing:0}
+.hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:12px;background:rgba(255,255,255,.95);color:var(--ink);font-weight:900;font-size:15px;border:0}
+.chip.hearts b{color:var(--coral);font-size:17px;transition:transform .3s,opacity .3s}
+.chip.hearts b.lost{opacity:.2;transform:scale(.7)}
+.chip.streak{background:var(--sun)}
+.chip.pass{background:var(--ink);color:#fff}
+.chip.pass:hover{background:#0b1736}
+.bump{animation:bump .45s ease}
+@keyframes bump{40%{transform:scale(1.18)}}
+
+/* ── билет ── */
+main{position:relative;z-index:2;width:min(1040px,calc(100% - 24px));margin:18px auto 40px}
+.ticket{position:relative;background:var(--paper);border-radius:var(--r-lg);box-shadow:var(--shadow);overflow:hidden}
+.t-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.t-head b{font-family:var(--display);font-weight:600;letter-spacing:.06em}
+.t-head .dots{display:flex;gap:4px;align-items:center}
+.t-head .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.t-head .dots i.done{background:var(--aqua)}
+.t-head .dots i.bad{background:#ffb3b5}
+.t-head .dots i.now{background:var(--sun);box-shadow:0 0 0 3px rgba(255,201,60,.35)}
+.t-head .dots i.gap{width:2px;background:transparent;margin:0 3px}
+.t-tear{height:0;border-top:2px dashed var(--line);margin:0 22px;position:relative}
+.t-body{padding:30px 34px 34px;position:relative}
+.screen{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+
+/* ведущая */
+.host{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.host img{width:54px;height:54px;border-radius:50%;background:#E5F4FB;border:3px solid #fff;box-shadow:0 4px 12px rgba(20,36,74,.15);image-rendering:pixelated;flex:none}
+.bubble{position:relative;background:#E5F4FB;border-radius:14px 14px 14px 4px;padding:9px 14px;font-weight:800;font-size:14px;color:#21407e;max-width:420px}
+
+/* типографика */
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.02;font-weight:800}
+h1 em{font-style:normal;color:var(--coral)}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:800}
+.lead{font-size:18px;line-height:1.55;color:var(--muted);margin:14px 0 0}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:16px;font-weight:900;font-size:17px;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 10px 24px rgba(255,88,93,.4)}
+.btn-coral:hover{background:var(--coral-d);transform:translateY(-2px)}
+.btn-ghost{background:#EEF3FC;color:var(--blue)}
+.btn-ghost:hover{background:#E1EAFB}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* ── старт ── */
+.intro{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
+.katya-full{width:100%;max-height:440px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 18px 18px rgba(20,36,74,.18));animation:float 3.5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.pass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 24px;border:2px dashed var(--line);border-radius:var(--r-md)}
+.pass-grid div{padding:12px 14px;border-right:2px dashed var(--line)}
+.pass-grid div:last-child{border-right:0}
+.pass-grid small{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8A93AD}
+.pass-grid b{font-size:15px;font-weight:900}
+.meta{margin-top:14px;font-size:14px;font-weight:700;color:#8A93AD}
+
+/* ── этап ── */
+.stage{text-align:center;max-width:640px;margin:0 auto}
+.route-line{display:flex;align-items:center;justify-content:center;gap:0;margin:8px 0 26px}
+.route-line .stop{display:flex;flex-direction:column;align-items:center;gap:8px;width:120px;font-size:12px;font-weight:900;color:#8A93AD}
+.route-line .stop span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#EEF3FC;font-size:24px;border:3px solid #fff;box-shadow:0 4px 12px rgba(20,36,74,.1)}
+.route-line .stop.done span{background:var(--aqua)}
+.route-line .stop.now span{background:var(--sun);transform:scale(1.12)}
+.route-line .stop.now{color:var(--ink)}
+.route-line .seg{flex:1;max-width:80px;border-top:3px dashed #C9D6EE;margin-bottom:24px}
+.postcard{position:relative;margin:22px auto 24px;max-width:560px;padding:22px 26px;border-radius:var(--r-md);background:linear-gradient(135deg,#FFF6E0,#FFE9EA);text-align:left;box-shadow:0 10px 26px rgba(255,88,93,.15);transform:rotate(-1deg)}
+.postcard::after{content:"✈";position:absolute;top:14px;right:16px;width:46px;height:54px;border:2px dashed var(--coral);border-radius:6px;display:grid;place-items:center;color:var(--coral);font-size:22px;transform:rotate(6deg)}
+.postcard small{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.postcard p{font-size:19px;font-weight:800;line-height:1.45;margin:8px 60px 0 0}
+.mini-stamps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 22px}
+.mini-stamps img{width:38px;height:26px;object-fit:cover;border-radius:4px;box-shadow:0 2px 6px rgba(20,36,74,.18)}
+.mini-stamps img.miss{filter:grayscale(1);opacity:.35}
+
+/* ── вопрос ── */
+.q-wrap{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"win head" "win ans";column-gap:30px;align-items:center}
+.q-head{grid-area:head;align-self:end}
+.q-ans{grid-area:ans;align-self:start}
+.window{grid-area:win;position:relative;aspect-ratio:4/3.2;border-radius:46% 46% 40% 40%/38% 38% 32% 32%;background:linear-gradient(180deg,#D9ECFF,#F4FAFF);border:12px solid #EEF3FC;box-shadow:inset 0 6px 18px rgba(20,36,74,.15),0 10px 26px rgba(20,36,74,.12);display:grid;place-items:center;overflow:visible}
+.window img.flag{max-width:78%;max-height:62%;border-radius:6px;box-shadow:0 12px 26px rgba(20,36,74,.25);animation:in .4s ease both}
+.window.shake{animation:shake .45s ease}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.stamp{position:absolute;right:-6px;bottom:4px;padding:8px 14px;border:3px solid var(--mint);color:var(--mint);border-radius:10px;font-family:var(--display);font-weight:800;font-size:15px;text-transform:uppercase;background:rgba(255,255,255,.9);transform:rotate(-12deg) scale(2);opacity:0;animation:stamp .45s cubic-bezier(.2,1.4,.4,1) forwards}
+.stamp.miss{border-color:var(--coral);color:var(--coral)}
+@keyframes stamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+.q-head h2{margin:6px 0 18px}
+.answers{display:grid;gap:10px}
+.ans{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;text-align:left;font-weight:800;font-size:17px;transition:border-color .15s,background .15s,transform .15s}
+.ans:hover:not(:disabled){border-color:var(--blue2);transform:translateX(3px)}
+.ans kbd{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:#EEF3FC;color:var(--blue);font:900 13px var(--text)}
+.ans.ok{background:#E3F8EF;border-color:var(--mint)}
+.ans.ok kbd{background:var(--mint);color:#fff}
+.ans.bad{background:#FFE9EA;border-color:var(--coral)}
+.ans.bad kbd{background:var(--coral);color:#fff}
+.ans.dim{opacity:.45}
+.ans.gone{visibility:hidden}
+.ans:disabled{cursor:default}
+.hint{margin-top:14px;background:none;border:0;color:var(--blue);font-weight:900;font-size:14px;padding:6px 0}
+.hint:disabled{color:#A8B1C8;cursor:default}
+
+/* ── факт ── */
+.fact-card{max-width:760px;margin:0 auto;text-align:center}
+.country-pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 8px;border-radius:999px;background:#EEF3FC;font-weight:900;color:var(--blue)}
+.country-pill img{width:36px;height:24px;object-fit:cover;border-radius:5px}
+.fact-text{font-size:clamp(20px,2.6vw,27px);line-height:1.4;font-weight:800;margin:18px auto 26px;max-width:680px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto}
+.tf button{min-height:64px;border-radius:18px;border:0;font-weight:900;font-size:18px;color:#fff;transition:transform .15s,filter .15s}
+.tf button:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.tf .yes{background:var(--mint);box-shadow:0 10px 22px rgba(24,185,133,.35)}
+.tf .no{background:var(--coral);box-shadow:0 10px 22px rgba(255,88,93,.35)}
+.tf small{display:block;font-size:11px;opacity:.8;font-weight:800}
+.result{margin:6px auto 0;max-width:640px;padding:20px 22px;border-radius:var(--r-md);text-align:left;animation:in .3s ease both}
+.result.good{background:#E3F8EF}
+.result.fail{background:#FFF0F0}
+.result strong{font-family:var(--display);font-size:18px}
+.result.good strong{color:#0E8F65}
+.result.fail strong{color:var(--coral-d)}
+.result .truth{margin:10px 0 0;font-weight:800}
+.result p{margin:8px 0 0;line-height:1.5;color:#35415F;font-size:16px}
+.result .btn{margin-top:16px}
+.wish-inline{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff;font-weight:800;color:#B23A3F}
+
+/* ── финал ── */
+.final{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:start}
+.final .katya-full{max-height:380px;position:sticky;top:calc(var(--demo-h) + 20px)}
+.score-big{font-family:var(--display);font-weight:800;font-size:clamp(46px,7vw,72px);color:var(--blue);line-height:1;margin:14px 0 6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stats div{background:#EEF3FC;border-radius:14px;padding:12px;text-align:center}
+.stats b{display:block;font-family:var(--display);font-size:22px}
+.stats small{font-size:12px;font-weight:800;color:var(--muted)}
+.letter{position:relative;margin:20px 0;padding:24px 26px 22px;border-radius:var(--r-md);background:#fff;border:2px solid #FFD9DA;box-shadow:0 12px 30px rgba(255,88,93,.12);line-height:1.6;font-size:17px}
+.letter h3{font-size:20px;color:var(--coral);margin-bottom:8px}
+.letter p{margin:0 0 10px}
+.letter .sign{font-weight:900;color:var(--blue)}
+.records{margin-top:18px;border-top:2px dashed var(--line);padding-top:14px}
+.records h3{font-size:15px;margin-bottom:8px}
+.rec{display:flex;justify-content:space-between;padding:6px 0;font-weight:800;color:var(--muted)}
+.rec.me{color:var(--ink)}
+
+/* ── модалка паспорта ── */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,22,52,.55);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;overflow-y:auto;animation:fade .2s ease}
+@keyframes fade{from{opacity:0}}
+.passport{width:min(760px,100%);max-height:86vh;overflow:auto;background:#1E3A7B;color:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.passport header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.passport h2{font-size:22px}
+.passport .x{background:rgba(255,255,255,.15);border:0;border-radius:10px;width:40px;height:40px;color:#fff;font-size:18px}
+.passport .bar{height:10px;border-radius:10px;background:rgba(255,255,255,.15);overflow:hidden;margin:12px 0 16px}
+.passport .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--aqua),var(--sun))}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.pgrid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:5px;background:rgba(255,255,255,.08)}
+.pgrid img.no{filter:grayscale(1) brightness(.6);opacity:.35}
+
+/* ── открытка-попап ── */
+.wish-pop{position:relative;width:min(520px,100%);background:var(--paper);border-radius:26px;padding:56px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:pop .4s cubic-bezier(.2,1.3,.4,1) both;margin:44px 0 10px}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}}
+.wish-pop .wp-face{position:absolute;left:50%;top:-40px;transform:translateX(-50%);width:84px;height:84px;border-radius:50%;border:4px solid #fff;background:#E5F4FB;box-shadow:0 8px 20px rgba(20,36,74,.2);image-rendering:pixelated}
+.wish-pop h2{margin:8px 0 0;font-size:clamp(22px,5vw,28px)}
+.wish-pop .postcard{margin:18px 0 22px;transform:rotate(-1.2deg)}
+.wish-pop .btn{width:100%}
+
+/* тосты и конфетти */
+.toast{position:fixed;left:50%;top:calc(var(--demo-h) + 86px);transform:translateX(-50%);z-index:70;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;font-weight:900;box-shadow:var(--shadow);animation:toast 1.6s ease forwards;pointer-events:none;white-space:nowrap}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+.confetti{position:fixed;z-index:65;pointer-events:none;width:10px;height:14px;border-radius:2px;animation:burst 1.3s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+footer{position:relative;z-index:2;text-align:center;color:#6E7894;font-weight:700;font-size:13px;margin:0 0 28px}
+
+/* ── демо-полоса ── */
+.demo{position:fixed;top:0;left:0;right:0;z-index:100;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#0B1430;color:#fff;font-size:13px;font-weight:800;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.demo::-webkit-scrollbar{display:none}
+.demo .lbl{background:var(--sun);color:var(--ink);padding:4px 8px;border-radius:7px;font-size:11px;letter-spacing:.1em}
+.seg-ctl{display:inline-flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px}
+.seg-ctl button{border:0;background:none;color:#C7D0E8;padding:6px 12px;border-radius:8px;font-weight:900;font-size:13px}
+.seg-ctl button.on{background:#fff;color:var(--ink)}
+.demo .jumps{display:inline-flex;gap:6px;align-items:center}
+.demo .jumps span{color:#8D98B8}
+.demo .jumps button{border:1px solid rgba(255,255,255,.2);background:none;color:#fff;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:800}
+.demo .jumps button:hover{background:rgba(255,255,255,.12)}
+.demo .note{color:#8D98B8;font-weight:700;margin-left:auto}
+.demo[hidden],.v1frame[hidden]{display:none!important}
+.v1frame{position:fixed;left:0;right:0;bottom:0;top:46px;width:100%;height:calc(100% - 46px);border:0;z-index:90;background:#fff}
+
+/* ── адаптив ── */
+@media (max-width:860px){
+  .intro,.final{grid-template-columns:1fr;text-align:center}
+  .intro .katya-full,.final .katya-full{max-height:230px}
+  .q-wrap{grid-template-columns:1fr;grid-template-areas:"head" "win" "ans";row-gap:14px}
+  .window{max-width:340px;width:100%;margin:0 auto}
+  .q-head{text-align:center}.q-head h2{margin:4px 0 0}
+  .final .katya-full{position:static}
+  .btn-row{justify-content:center}
+  .pass-grid{grid-template-columns:repeat(2,1fr)}
+  .pass-grid div:nth-child(2){border-right:0}
+  .pass-grid div:nth-child(-n+2){border-bottom:2px dashed var(--line)}
+  .letter{text-align:left}
+}
+@media (max-width:560px){
+  .top{padding:8px 8px 8px 12px}
+  .logo{font-size:15px}.logo small{display:none}.logo i{width:34px;height:34px}
+  .chip{height:34px;padding:0 9px;font-size:13px}
+  .chip.pass span,.chip.pass em{display:none}
+  body.in-game .logo>div{display:none}
+  .t-head .dots,.t-head b{display:none}
+  .host{margin-bottom:12px}.host img{width:44px;height:44px}.bubble{font-size:13px}
+  .intro .katya-full,.final .katya-full{max-height:190px}
+  .t-head{padding:12px 16px;font-size:10px}
+  .t-head .dots i{width:7px;height:7px}
+  .t-body{padding:22px 16px 24px}
+  .lead{font-size:16px}
+  .ans{min-height:54px;font-size:16px}
+  .tf button{min-height:60px}
+  .stats b{font-size:18px}
+  .postcard{padding:18px 18px}
+  .postcard::after{width:34px;height:40px;font-size:16px;top:12px;right:12px}
+  .postcard small{display:block;margin-right:44px}
+  .postcard p{font-size:17px;margin-right:0}
+  .wish-pop{padding:50px 18px 20px}
+  .window{max-width:250px;border-width:8px}
+  .q-wrap{row-gap:10px}
+  .answers{gap:8px}
+  .ans{min-height:50px}
+  .route-line .stop{width:86px}
+  .demo .note{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ДЕМО-ПОЛОСА: убрать перед публикацией (или открыть страницу с ?demo=0) -->
+<div class="demo" id="demo" hidden>
+  <span class="lbl">ДЕМО</span>
+  <div class="seg-ctl" role="tablist" aria-label="Версия">
+    <button id="dv1" data-ver="v1">Было · v1</button>
+    <button id="dv2" data-ver="v2" class="on">Стало · v2</button>
+  </div>
+  <div class="jumps" id="jumps"><span>Экраны:</span>
+    <button data-jump="intro">Старт</button>
+    <button data-jump="stage">Этап</button>
+    <button data-jump="flag">Флаг</button>
+    <button data-jump="fact">Факт</button>
+    <button data-jump="wish">Пожелание</button>
+    <button data-jump="transfer">Пересадка</button>
+    <button data-jump="win">Финал</button>
+    <button data-jump="lose">Посадка без жизней</button>
+    <button data-jump="passport">Паспорт</button>
+  </div>
+  <span class="note">полоса только для сравнения, в подарочной версии её не будет</span>
+</div>
+<iframe class="v1frame" id="v1frame" title="Версия 1" hidden></iframe>
+
+<div class="sky" aria-hidden="true">
+  <svg class="route" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><path d="M -60 520 C 300 380, 520 180, 900 220 S 1500 120, 1800 40" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="4 14" stroke-linecap="round"/></svg>
+  <div class="cloud" style="top:16%;width:140px;height:38px;animation-duration:70s;animation-delay:-20s"></div>
+  <div class="cloud" style="top:38%;width:90px;height:26px;animation-duration:55s;animation-delay:-40s;opacity:.55"></div>
+  <div class="cloud" style="top:64%;width:170px;height:44px;animation-duration:90s;animation-delay:-5s;opacity:.6"></div>
+  <div class="plane">✈️</div>
+</div>
+
+<header class="top">
+  <div class="logo"><i>✈</i><div>Флагомания<small>Кругосветка для Кати</small></div></div>
+  <div class="hud" id="hud"></div>
+</header>
+
+<main><section class="ticket" id="ticket" aria-live="polite"></section></main>
+<footer>Сделано с 💙 для Кати — лучшей попутчицы в работе и в жизни</footer>
+
+<script src="facts.js"></script>
+<script>
+'use strict';
+/* ════════ данные ════════ */
+const D = window.DATA;
+const CODES = Object.keys(D);
+const flag = c => `https://flagcdn.com/${c.toLowerCase()}.svg`;
+const name = c => D[c][0];
+const KATYA = 'assets/katya.webp', FACE = 'assets/katya-face.webp';
+
+const STAGES = [
+  {title:'Знакомые берега', icon:'🏖️', sub:'Разминка: флаги, которые ты точно где-то видела.', tier:1, n:6},
+  {title:'Новые горизонты', icon:'🧭', sub:'Посложнее: в вариантах ответа — соседи по региону.', tier:2, n:7},
+  {title:'Край света', icon:'🌋', sub:'Экзотика и флаги-двойники. Включаем режим штурмана!', tier:3, n:7},
+];
+/* флаги-двойники для третьего этапа */
+const LOOKALIKE = [['TD','RO','AD','MD'],['ID','MC','PL','SG'],['IE','CI','IT'],['NL','LU','FR','RU','PY'],['RU','SK','SI','RS'],['AU','NZ','FJ','TV'],['NO','IS','DK','SE','FI'],['SN','ML','GN','CM'],['CO','EC','VE'],['HN','NI','SV','GT'],['QA','BH'],['JO','PS','SD','AE','KW'],['EG','IQ','SY','YE'],['BE','DE'],['AT','LV','LB'],['GH','BO','ET','LT'],['MY','US','LR'],['TR','TN','DZ'],['CU','UY','GR'],['JP','BD','PW'],['NE','IN'],['CZ','PH'],['ST','GW','CV'],['BJ','GW'],['KM','MV','MR'],['VC','GD','DM'],['AG','BB','BS','KN','LC','TT','JM'],['CG','TZ','ZM','ZW'],['BW','TG'],['MH','FM','KI','NR','TO','WS']];
+
+const PRAISES = ['Умница, Катя! ✨','Штурман от бога! 🧭','Вот это глаз! 👀','Королева флагов! 👑','Попадание в десятку! 🎯','Браво, путешественница! 👏','Катя знает всё! 🧠','Высший класс! 💙','Да ты профи! 🔥','Мир у твоих ног! 🌍','Снова точно! 🎉','Гениально! 💡','Как по навигатору! 🛰️','Безупречно! 💎'];
+const OOPS = ['Флаг был коварный 🙈','Ничего, запомним и летим дальше!','Даже у штурманов бывает турбулентность','Этот и я бы перепутала 😅'];
+const ASK = ['Узнаёшь этот флаг?','Где-то мы его видели… 👀','Я бы подсказала, но я молчу 🤐','Это точно легко. Наверное 😄','Чувствую, ты знаешь!'];
+const FACT_ASK = ['А теперь — правда или ложь?','Этот факт меня удивил!','Как думаешь, правда?','Тут легко попасться 😏'];
+
+const WISHES = [
+  'Пусть конверсия счастья в этом году будет 100%!',
+  'Желаю, чтобы охваты радости росли сами, без бюджета на продвижение!',
+  'Пусть каждый бриф от жизни будет понятным, а дедлайны — щедрыми!',
+  'От «Просвещения» до «Маяка» — и дальше только к самым смелым маршрутам!',
+  'Пусть Маяк светит ярко, а у тебя всегда хватает света и для себя!',
+  'Желаю отпусков, во время которых никто не пишет «на минутку, срочно»!',
+  'Пусть A/B-тесты жизни всегда выигрывает вариант «отдых на море»!',
+  'Желаю, чтобы в календаре было больше перелётов, чем созвонов!',
+  'Пусть воронка забот будет узкой, а воронка радостей — широкой!',
+  'Пусть задачи делегируются легко, а выходные — никому!',
+  'Желаю смелых кампаний и ещё более смелых путешествий!',
+  'Пусть в рабочих чатах будут только хорошие новости и мемы!',
+  'Пусть паспорт устаёт от штампов, а ты — только от танцев!',
+  'Пусть чемодан всегда закрывается с первого раза!',
+  'Пусть навигатор ведёт только к приключениям!',
+  'Желаю море — настоящее, тёплое и обязательно рядом!',
+  'Пусть мечты переходят из папки «когда-нибудь» в папку «сбылось»!',
+  'Желаю людей, рядом с которыми можно смеяться до слёз!',
+  'Пусть твои идеи всегда встречают громкое «да»!',
+  'Желаю уверенности, которая входит в комнату раньше тебя!',
+  'Пусть случайные встречи превращаются в лучшие истории — как наша!',
+  'Пусть батарейка телефона и твоя энергия всегда будут на 100%!',
+  'Желаю замечать красоту даже в самом обычном вторнике!',
+  'Пусть каждый билет ведёт к яркому воспоминанию!',
+  'Желаю спокойствия внутри и праздника снаружи!',
+  'Пусть очередь на паспортном контроле заканчивается прямо перед тобой!',
+  'Пусть в путешествиях теряется только счёт времени!',
+  'Желаю коллекцию закатов, рассветов и счастливых фото!',
+  'Пусть забота, которую ты даришь другим, возвращается к тебе вдвойне!',
+  'Желаю вдохновения, которое не заканчивается к дедлайну!',
+  'Пусть этот год подарит то, о чём ты пока даже боишься мечтать!',
+  'Пусть место у окна всегда достаётся тебе!',
+  'Желаю, чтобы любимая кружка жила вечно, а кофе всегда был горячим!',
+  'Пусть презентации собираются сами, а аплодисменты звучат громко!',
+  'Желаю приключений, которые приятно пересказывать много лет!',
+  'Пусть рядом всегда будут те, с кем можно быть собой!',
+];
+
+/* ════════ хранилище ════════ */
+const store = {
+  get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const K_PASS='flagomania2-passport', K_REC='flagomania2-records', K_FACT='flagomania2-lastfact';
+
+/* ════════ утилиты ════════ */
+const $ = s => document.querySelector(s);
+const rnd = n => Math.floor(Math.random()*n);
+const pick = a => a[rnd(a.length)];
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let wishPool=[], praisePool=[];
+const wish = () => (wishPool.length||(wishPool=shuffle(WISHES)), wishPool.pop());
+const praise = () => (praisePool.length||(praisePool=shuffle(PRAISES)), praisePool.pop());
+const preload = c => {const i=new Image();i.src=flag(c)};
+
+/* ════════ состояние ════════ */
+let S = null;
+function newTrip(){
+  const deck=[], have=new Set(store.get(K_PASS,[]));
+  STAGES.forEach((st,si)=>{
+    const all=CODES.filter(c=>D[c][2]===st.tier);
+    /* сначала страны без штампа — так паспорт постепенно заполняется */
+    [...shuffle(all.filter(c=>!have.has(c))),...shuffle(all.filter(c=>have.has(c)))].slice(0,st.n).forEach(c=>deck.push({c,stage:si}));
+  });
+  S = {deck, i:0, score:0, lives:3, streak:0, best:0, hints:2, flagsOk:0, factsOk:0, results:[], phase:'stage', lost:false};
+  wishPool=[];praisePool=[];
+  deck.slice(0,3).forEach(r=>preload(r.c));
+}
+const cur = () => S.deck[S.i];
+const stageStart = si => S.deck.findIndex(r=>r.stage===si);
+
+/* ════════ HUD ════════ */
+function hud(){
+  const h=$('#hud');
+  const passN=store.get(K_PASS,[]).length;
+  document.body.classList.toggle('in-game',!!S&&S.phase!=='intro');
+  const passChip=`<button class="chip pass" data-act="passport" aria-label="Паспорт: ${passN} из 197">🛂 <span>Паспорт · </span><em style="font-style:normal">${passN}/197</em></button>`;
+  if(!S||S.phase==='intro'){h.innerHTML=passChip;return}
+  h.innerHTML=`<span class="chip" id="hScore">⭐ ${S.score}</span>`+
+    (S.streak>=2?`<span class="chip streak">🔥 ${S.streak}</span>`:'')+
+    `<span class="chip hearts" aria-label="Жизни: ${S.lives}">${[0,1,2].map(i=>`<b class="${i>=S.lives?'lost':''}">♥</b>`).join('')}</span>`+
+    passChip;
+}
+function bumpScore(){const e=$('#hScore');if(e){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}}
+
+/* ════════ билет ════════ */
+function ticket(headLeft, body){
+  let dots='';
+  if(S&&S.phase!=='intro'){
+    dots='<span class="dots" aria-hidden="true">'+S.deck.map((r,k)=>{
+      const gap=k>0&&r.stage!==S.deck[k-1].stage?'<i class="gap"></i>':'';
+      const res=S.results[k];
+      const cls=k===S.i&&!['win','lose'].includes(S.phase)?'now':res==null?'':res?'done':'bad';
+      return gap+`<i class="${cls}"></i>`}).join('')+'</span>';
+  }
+  $('#ticket').innerHTML=`<div class="t-head"><span>${headLeft}</span>${dots}<b>Рейс КТ-001</b></div><div class="t-tear"></div><div class="t-body"><div class="screen">${body}</div></div>`;
+  hud();
+}
+const host = text => `<div class="host"><img src="${FACE}" alt="Катя-штурман"><div class="bubble">${text}</div></div>`;
+
+/* ════════ экраны ════════ */
+function intro(){
+  const rec=store.get(K_REC,[]), passN=store.get(K_PASS,[]).length;
+  S={phase:'intro'};
+  const body=`<div class="intro">
+    <img class="katya-full" src="${KATYA}" alt="Катя — штурман кругосветки">
+    <div>
+      <span class="tag">✈ Посадочный талон</span>
+      <h1 style="margin-top:10px">С днём рождения,<br><em>Катя!</em></h1>
+      <p class="lead">Тебя ждёт кругосветка: 20 стран, 3 этапа, флаги и факты, после которых хочется сказать «да ладно!». За каждую угаданную страну — штамп в паспорт.</p>
+      <div class="pass-grid">
+        <div><small>Пассажир</small><b>Катя</b></div>
+        <div><small>Маршрут</small><b>Вокруг света</b></div>
+        <div><small>Класс</small><b>Лучшая подруга</b></div>
+        <div><small>Багаж</small><b>3 ♥ жизни</b></div>
+      </div>
+      <div class="btn-row"><button class="btn btn-coral" data-act="start">Взлетаем ✈</button><button class="btn btn-ghost" data-act="passport">🛂 Мой паспорт</button></div>
+      <div class="meta">Открыто стран: ${passN} из 197${rec.length?` · Рекорд: ${rec[0].score} ⭐`:''}</div>
+    </div></div>`;
+  ticket('Boarding pass', body);
+}
+
+function stageScreen(){
+  S.phase='stage';
+  const si=cur().stage, st=STAGES[si];
+  let post='';
+  if(si>0){
+    const prev=S.deck.map((r,k)=>({...r,k})).filter(r=>r.stage===si-1);
+    post=`<div class="mini-stamps">${prev.map(r=>`<img src="${flag(r.c)}" alt="${name(r.c)}" class="${S.results[r.k]?'':'miss'}">`).join('')}</div>
+      <div class="postcard"><small>Открытка с пересадки</small><p>${wish()}</p></div>`;
+  }
+  const stops=STAGES.map((s,k)=>`<div class="stop ${k<si?'done':k===si?'now':''}"><span>${k<si?'✓':s.icon}</span>${s.title}</div>`).join('<div class="seg"></div>');
+  ticket(`Этап ${si+1} из 3`,`<div class="stage">
+    ${si>0?`<span class="tag">Пересадка · этап ${si} пройден</span>`:'<span class="tag">Маршрут построен</span>'}
+    ${post}
+    <div class="route-line">${stops}</div>
+    <h2>${st.icon} ${st.title}</h2>
+    <p class="lead">${st.sub}</p>
+    <div class="btn-row" style="justify-content:center;margin-top:22px"><button class="btn btn-coral" data-act="go">${si===0?'Поехали':'Следующий рейс'} →</button></div>
+  </div>`);
+  S.deck.filter(r=>r.stage===si).forEach(r=>preload(r.c));
+}
+
+function options(){
+  const r=cur(), c=r.c, reg=D[c][1];
+  let pool=[];
+  if(r.stage===0) pool=shuffle(CODES.filter(x=>x!==c&&D[x][2]<=2));
+  else if(r.stage===1) pool=shuffle(CODES.filter(x=>x!==c&&D[x][1]===reg));
+  else{
+    const twins=shuffle([...new Set(LOOKALIKE.filter(g=>g.includes(c)).flat())].filter(x=>x!==c));
+    pool=[...twins, ...shuffle(CODES.filter(x=>x!==c&&D[x][1]===reg&&!twins.includes(x)))];
+  }
+  if(pool.length<3) pool=pool.concat(shuffle(CODES.filter(x=>x!==c&&!pool.includes(x))));
+  return shuffle([c,...pool.slice(0,3)]);
+}
+
+function flagScreen(){
+  S.phase='flag'; S.locked=false;
+  const r=cur(), st=STAGES[r.stage], k=S.i-stageStart(r.stage)+1;
+  S.opts=options();
+  ticket(`${st.icon} ${st.title} · ${k} из ${st.n}`,`
+    ${host(pick(ASK))}
+    <div class="q-wrap">
+      <div class="q-head">
+        <span class="tag">Страна ${S.i+1} из 20</span>
+        <h2>Чей это флаг?</h2>
+      </div>
+      <div class="window" id="win"><img class="flag" src="${flag(r.c)}" alt="Флаг — угадай страну"></div>
+      <div class="q-ans">
+        <div class="answers">${S.opts.map((c,n)=>`<button class="ans" data-ans="${c}"><kbd>${n+1}</kbd>${name(c)}</button>`).join('')}</div>
+        <button class="hint" data-act="hint" ${S.hints?'':'disabled'}>🧭 Подсказка 50/50 · осталось ${S.hints}</button>
+      </div>
+    </div>`);
+  const nx=S.deck[S.i+1]; if(nx) preload(nx.c);
+}
+
+function useHint(){
+  if(!S.hints||S.locked) return;
+  S.hints--;
+  const wrong=shuffle(S.opts.filter(c=>c!==cur().c)).slice(0,2);
+  wrong.forEach(c=>{const b=document.querySelector(`[data-ans="${c}"]`);if(b){b.classList.add('gone');b.disabled=true}});
+  const h=document.querySelector('[data-act="hint"]');h.disabled=true;h.textContent=`🧭 Подсказка использована · осталось ${S.hints}`;
+}
+
+function answerFlag(code, btn){
+  if(S.locked) return; S.locked=true;
+  const r=cur(), ok=code===r.c;
+  document.querySelectorAll('.ans').forEach(b=>{b.disabled=true;b.classList.add(b.dataset.ans===r.c?'ok':b===btn?'bad':'dim')});
+  const win=$('#win');
+  if(ok){
+    S.flagsOk++; const pts=gain(100);
+    const pass=new Set(store.get(K_PASS,[]));const before=pass.size;pass.add(r.c);store.set(K_PASS,[...pass]);
+    if(before<197&&pass.size===197) setTimeout(()=>toast('🏆 Паспорт заполнен: все 197 стран!'),1500);
+    win.insertAdjacentHTML('beforeend',`<div class="stamp">✓ ${name(r.c)}</div>`);
+    burst(btn); toast(`${praise()} +${pts} ⭐`);
+    $('.bubble').textContent=pick(['Да! Ставлю штамп! 🛂','Вот это глаз! 👏','Штурман от бога!','Обожаю, как ты это делаешь!']);
+  }else{
+    loseLife(); win.classList.add('shake');
+    win.insertAdjacentHTML('beforeend',`<div class="stamp miss">${name(r.c)}</div>`);
+    $('.bubble').textContent=pick(OOPS);
+  }
+  S.flagOk=ok; S.results[S.i]=ok;  hud(); if(ok) bumpScore();
+  setTimeout(()=>{ if(S.lives<=0) return finale(true); factScreen() }, ok?1300:1700);
+}
+
+function gain(base){
+  S.streak++; S.best=Math.max(S.best,S.streak);
+  const bonus=S.streak>=3?Math.min(100,20*(S.streak-2)):0;
+  S.score+=base+bonus; return base+bonus;
+}
+function loseLife(){S.lives--;S.streak=0}
+
+function chooseFact(c){
+  const last=store.get(K_FACT,{}), list=D[c][3];
+  let idx=list.map((_,k)=>k).filter(k=>k!==last[c]); if(!idx.length) idx=[0];
+  const k=pick(idx); last[c]=k; store.set(K_FACT,last);
+  const [t,f,e]=list[k], truth=Math.random()<.5;
+  return {text:truth?t:f, truth, t, e};
+}
+
+function factScreen(){
+  S.phase='fact'; S.locked=false;
+  const r=cur(); S.fact=chooseFact(r.c);
+  ticket(`${STAGES[r.stage].icon} ${STAGES[r.stage].title} · факт`,`
+    <div class="fact-card">
+      ${host(pick(FACT_ASK))}
+      <span class="country-pill"><img src="${flag(r.c)}" alt="">${name(r.c)}</span>
+      <p class="fact-text">${S.fact.text}</p>
+      <div class="tf" id="tf"><button class="yes" data-tf="1">👍 Правда<small>клавиша ←</small></button><button class="no" data-tf="0">👎 Ложь<small>клавиша →</small></button></div>
+      <div id="res"></div>
+    </div>`);
+}
+
+function answerFact(val){
+  if(S.locked) return; S.locked=true;
+  const ok=val===S.fact.truth; let pts=0;
+  if(ok){S.factsOk++;pts=gain(50);burst($('#tf'))}else loseLife();
+  $('#tf').remove();
+  $('.bubble').textContent=ok?pick(['Точно! Ты в теме 😎','Да! Я тоже удивилась!','Блестяще!']):pick(['Ловушка сработала 🙈','Запомним этот факт!','Ничего, это было хитро']);
+  const last=S.i===S.deck.length-1, dead=S.lives<=0;
+  const nextStage=!last&&S.deck[S.i+1].stage!==cur().stage;
+  const label=dead?'Мягкая посадка →':last?'К финишу 🏁':nextStage?'На пересадку ✈':'Следующая страна →';
+  const milestone='';
+  const truthLine=!S.fact.truth?`<p class="truth">На самом деле: ${S.fact.t}</p>`:'';
+  $('#res').innerHTML=`<div class="result ${ok?'good':'fail'}">
+    <strong>${ok?`Верно! +${pts} ⭐`:'Не угадала'}</strong>
+    ${truthLine}<p>${S.fact.e}</p>${milestone}
+    <button class="btn btn-coral" data-act="next">${label}</button></div>`;
+  hud(); if(ok) bumpScore();
+  setTimeout(()=>{const b=document.querySelector('[data-act="next"]');b&&b.focus()},50);
+}
+
+function next(){
+  if(S.lives<=0) return finale(true);
+  if(S.i>=S.deck.length-1) return finale(false);
+  const prevStage=cur().stage, done=S.i+1;
+  const go=()=>{S.i++; if(cur().stage!==prevStage) stageScreen(); else flagScreen()};
+  /* открытка-попап каждые 2 страны (на пересадках и так есть открытка) */
+  if(done%2===0&&S.deck[S.i+1].stage===prevStage) return wishPopup(done,go);
+  go();
+}
+
+function wishPopup(done,cb){
+  const m=document.createElement('div');m.className='modal';m.id='modal';m.dataset.kind='wish';
+  m.innerHTML=`<div class="wish-pop" role="dialog" aria-modal="true" aria-labelledby="wpTitle">
+    <img class="wp-face" src="${FACE}" alt="">
+    <span class="tag">💌 Открытка в полёте · ${done} из 20 стран</span>
+    <h2 id="wpTitle">${praise()}</h2>
+    <div class="postcard"><small>Пожелание для Кати</small><p>${wish()}</p></div>
+    <button class="btn btn-coral" data-act="wishgo">Летим дальше ✈</button></div>`;
+  document.body.appendChild(m);
+  S.afterWish=cb;
+  m.querySelector('.btn').focus();
+  setTimeout(()=>burst(m.querySelector('.wish-pop')),120);
+}
+function closeWish(){const m=$('#modal');if(m)m.remove();const cb=S&&S.afterWish;if(S)S.afterWish=null;cb&&cb()}
+
+function finale(lost){
+  S.phase=lost?'lose':'win'; S.lost=lost;
+  const rec=store.get(K_REC,[]);
+  const entry={score:S.score,date:new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'short'}),id:Date.now()};
+  rec.push(entry); rec.sort((a,b)=>b.score-a.score); const top=rec.slice(0,5); store.set(K_REC,top);
+  const isRecord=top[0].id===entry.id&&rec.length>1;
+  const played=S.deck.slice(0,S.i+1);
+  ticket(lost?'Мягкая посадка':'Кругосветка завершена',`<div class="final">
+    <img class="katya-full" src="${KATYA}" alt="Катя">
+    <div>
+      <span class="tag">${lost?'🛬 Жизни закончились, но путешествие удалось':'🏁 Все 20 стран пройдены'}</span>
+      <h1 style="margin-top:8px">${lost?'Мягкая посадка, <em>Катя!</em>':'Ты облетела <em>весь мир!</em>'}</h1>
+      <div class="score-big">${S.score} ⭐</div>
+      ${isRecord?'<span class="tag" style="color:var(--coral)">🏆 Новый рекорд!</span>':''}
+      <div class="stats">
+        <div><b>${S.flagsOk}/${played.length}</b><small>флагов угадано</small></div>
+        <div><b>${S.factsOk}</b><small>фактов разгадано</small></div>
+        <div><b>🔥 ${S.best}</b><small>лучшая серия</small></div>
+      </div>
+      <div class="mini-stamps" style="justify-content:flex-start">${played.map((r,k)=>`<img src="${flag(r.c)}" alt="${name(r.c)}" title="${name(r.c)}" class="${S.results[k]===false?'miss':''}">`).join('')}</div>
+      <div class="letter">
+        <h3>Катя, с днём рождения! 🎉</h3>
+        <p>Наш общий маршрут начался в «Просвещении», потом была пересадка в «Маяк» — и, кажется, это лучший рейс, на который я когда-либо брала билет.</p>
+        <p>Спасибо, что ты рядом: в запусках и дедлайнах, в заботе и смехе, в работе и просто так. С тобой даже самый сложный квартал — как путешествие с хорошей компанией.</p>
+        <p>Пусть впереди будет столько же стран, сколько в этой игре, — и в каждой хорошая погода, вкусная еда и ощущение «я там, где нужно».</p>
+        <p class="sign">Обнимаю крепко! 💙</p>
+      </div>
+      <div class="postcard" style="margin:0 0 20px;transform:rotate(.6deg)"><small>И ещё одно пожелание</small><p>${wish()}</p></div>
+      <div class="btn-row"><button class="btn btn-coral" data-act="start">Ещё один рейс ↻</button><button class="btn btn-ghost" data-act="passport">🛂 Мой паспорт</button></div>
+      <div class="records"><h3>Рекорды Кати</h3>${top.map((x,k)=>`<div class="rec ${x.id===entry.id?'me':''}"><span>${k+1}. ${x.date}</span><span>${x.score} ⭐</span></div>`).join('')}</div>
+    </div></div>`);
+  setTimeout(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(null),k*350)},200);
+}
+
+function passport(){
+  const have=new Set(store.get(K_PASS,[]));
+  const sorted=[...CODES].sort((a,b)=>(have.has(b)-have.has(a))||name(a).localeCompare(name(b),'ru'));
+  const m=document.createElement('div');m.className='modal';m.id='modal';
+  m.innerHTML=`<div class="passport" role="dialog" aria-modal="true" aria-label="Паспорт путешественницы">
+    <header><h2>🛂 Паспорт Кати</h2><button class="x" data-act="close" aria-label="Закрыть">✕</button></header>
+    <div style="font-weight:800;opacity:.85">${have.size>=197?'🏆 Все 197 стран открыты — ты настоящая королева флагов! Играть можно и дальше: факты и пожелания каждый раз новые.':`Открыто ${have.size} из 197 стран. Каждая угаданная страна ставит штамп навсегда, а новые рейсы чаще ведут туда, где ты ещё не была.`}</div>
+    <div class="bar"><i style="width:${have.size/197*100}%"></i></div>
+    <div class="pgrid">${sorted.map(c=>`<img loading="lazy" src="${flag(c)}" alt="${name(c)}" title="${name(c)}" class="${have.has(c)?'':'no'}">`).join('')}</div></div>`;
+  document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m)m.remove()});
+  m.querySelector('.x').focus();
+}
+
+/* ════════ эффекты ════════ */
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}
+function burst(el){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r=el?el.getBoundingClientRect():{left:innerWidth/2-50,top:innerHeight/3,width:100,height:10};
+  const cols=['#FF585D','#FFC93C','#8CF1FF','#3570D7','#18B985','#fff'];
+  for(let k=0;k<34;k++){
+    const p=document.createElement('i');p.className='confetti';
+    p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height/2)+'px';p.style.background=pick(cols);
+    const a=Math.random()*Math.PI*2, d=120+Math.random()*220;
+    p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',(Math.sin(a)*d+140)+'px');p.style.setProperty('--rot',(rnd(720)-360)+'deg');
+    document.body.appendChild(p);setTimeout(()=>p.remove(),1400);
+  }
+}
+
+/* ════════ события ════════ */
+function start(){newTrip();stageScreen()}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-act],[data-ans],[data-tf],[data-jump],[data-ver]'); if(!a) return;
+  if(a.dataset.ans) return answerFlag(a.dataset.ans,a);
+  if(a.dataset.tf) return answerFact(a.dataset.tf==='1');
+  if(a.dataset.jump) return demoJump(a.dataset.jump);
+  if(a.dataset.ver) return setVer(a.dataset.ver);
+  ({start, go:flagScreen, hint:useHint, next, passport, wishgo:closeWish, close:()=>$('#modal')?.remove()})[a.dataset.act]?.();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('#modal')) return $('#modal').dataset.kind==='wish'?closeWish():$('#modal').remove();
+  if(!S||$('#modal')) return;
+  if(S.phase==='flag'&&!S.locked&&/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('.ans')[+e.key-1];if(b&&!b.disabled)b.click()}
+  if(S.phase==='fact'&&!S.locked){if(e.key==='ArrowLeft')answerFact(true);if(e.key==='ArrowRight')answerFact(false)}
+});
+
+/* ════════ демо-полоса ════════ */
+const qp=new URLSearchParams(location.search).get('demo');
+const DEMO = qp==='1' || (location.protocol==='file:' && qp!=='0');
+function setVer(v){
+  const f=$('#v1frame');
+  $('#dv1').classList.toggle('on',v==='v1');$('#dv2').classList.toggle('on',v==='v2');
+  $('#jumps').style.visibility=v==='v1'?'hidden':'visible';
+  if(v==='v1'){if(!f.src)f.src='v1-original.html';f.hidden=false}else f.hidden=true;
+  history.replaceState(null,'',v==='v1'?'#v1':location.pathname+location.search);
+}
+function demoJump(s){
+  setVer('v2'); $('#modal')?.remove();
+  if(s==='intro'){S=null;return intro()}
+  if(s==='passport'){if(!S)intro();return passport()}
+  newTrip();
+  const fill=n=>{for(let k=0;k<n;k++){S.results[k]=Math.random()<.8}S.i=n;S.flagsOk=Math.round(n*.8);S.factsOk=Math.round(n*.7);S.score=n*120;S.best=Math.min(n,6)};
+  if(s==='stage') return stageScreen();
+  if(s==='flag') return flagScreen();
+  if(s==='fact'){S.flagOk=true;return factScreen()}
+  if(s==='wish'){fill(2);S.flagOk=true;S.i=1;factScreen();return wishPopup(2,()=>{S.i=2;flagScreen()})}
+  if(s==='transfer'){fill(6);S.score=720;S.streak=3;return stageScreen()}
+  if(s==='win'){fill(19);S.score=2650;return finale(false)}
+  if(s==='lose'){fill(9);S.lives=0;S.score=980;return finale(true)}
+}
+if(DEMO){document.documentElement.style.setProperty('--demo-h','46px');$('#demo').hidden=false}
+
+intro();
+if(DEMO&&location.hash==='#v1') setVer('v1');
+const qs=new URLSearchParams(location.search).get('screen'); if(qs) demoJump(qs);
+</script>
+</body>
+</html>
