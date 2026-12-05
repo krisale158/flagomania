@@ -98,7 +98,7 @@ h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:800}
 .intro{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:center}
 .katya-full{width:100%;max-height:440px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 18px 18px rgba(20,36,74,.18));animation:float 3.5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-8px)}}
-.pass-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:22px 0 24px;border:2px dashed var(--line);border-radius:var(--r-md)}
+.pass-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:22px 0 24px;border:2px dashed var(--line);border-radius:var(--r-md);max-width:460px}
 .pass-grid div{padding:12px 14px;border-right:2px dashed var(--line)}
 .pass-grid div:last-child{border-right:0}
 .pass-grid small{display:block;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#8A93AD}
@@ -199,6 +199,17 @@ h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:800}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
 .pgrid img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:5px;background:rgba(255,255,255,.08)}
 .pgrid img.no{filter:grayscale(1) brightness(.6);opacity:.35}
+.ptabs{display:flex;gap:6px;background:rgba(255,255,255,.1);border-radius:14px;padding:4px;margin:10px 0 14px}
+.ptabs button{flex:1;border:0;background:none;color:#C7D3F0;border-radius:10px;padding:10px 8px;font-weight:900;font-size:14px}
+.ptabs button.on{background:#fff;color:var(--ink)}
+.pnote{font-weight:800;opacity:.85;line-height:1.45}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.cg{position:relative;min-height:110px;padding:14px 14px 12px;border-radius:14px;background:linear-gradient(135deg,#FFF6E0,#FFE9EA);color:var(--ink);font-weight:800;font-size:14px;line-height:1.4}
+.cg small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:6px}
+.cg.locked{display:grid;place-items:center;align-content:center;text-align:center;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.22);color:#9FB0D8}
+.cg.locked span{font-size:26px;opacity:.6}
+.cg.locked small{color:#9FB0D8;margin:6px 0 0}
+.newcard{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--coral);color:#fff;font-size:11px;font-weight:900;vertical-align:1px;animation:bump .6s ease .3s both}
 
 /* ── открытка-попап ── */
 .wish-pop{position:relative;width:min(520px,100%);background:var(--paper);border-radius:26px;padding:56px 28px 28px;text-align:center;box-shadow:var(--shadow);animation:pop .4s cubic-bezier(.2,1.3,.4,1) both;margin:44px 0 10px}
@@ -239,9 +250,7 @@ footer{position:relative;z-index:2;text-align:center;color:#6E7894;font-weight:7
   .q-head{text-align:center}.q-head h2{margin:4px 0 0}
   .final .katya-full{position:static}
   .btn-row{justify-content:center}
-  .pass-grid{grid-template-columns:repeat(2,1fr)}
-  .pass-grid div:nth-child(2){border-right:0}
-  .pass-grid div:nth-child(-n+2){border-bottom:2px dashed var(--line)}
+  .pass-grid{margin-left:auto;margin-right:auto}
   .letter{text-align:left}
 }
 @media (max-width:560px){
@@ -294,6 +303,7 @@ footer{position:relative;z-index:2;text-align:center;color:#6E7894;font-weight:7
     <button data-jump="win">Финал</button>
     <button data-jump="lose">Посадка без жизней</button>
     <button data-jump="passport">Паспорт</button>
+    <button data-jump="cards">Открытки</button>
   </div>
   <span class="note">полоса только для сравнения, в подарочной версии её не будет</span>
 </div>
@@ -382,7 +392,7 @@ const store = {
   get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
   set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 };
-const K_PASS='flagomania2-passport', K_REC='flagomania2-records', K_FACT='flagomania2-lastfact';
+const K_PASS='flagomania2-passport', K_REC='flagomania2-records', K_FACT='flagomania2-lastfact', K_CARDS='flagomania2-cards';
 
 /* ════════ утилиты ════════ */
 const $ = s => document.querySelector(s);
@@ -390,7 +400,19 @@ const rnd = n => Math.floor(Math.random()*n);
 const pick = a => a[rnd(a.length)];
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 let wishPool=[], praisePool=[];
-const wish = () => (wishPool.length||(wishPool=shuffle(WISHES)), wishPool.pop());
+/* открытки коллекционируются: сначала выпадают ещё не полученные */
+let lastCardNew=false;
+function wish(){
+  const have=new Set(store.get(K_CARDS,[]));
+  if(!wishPool.length){const idx=WISHES.map((_,k)=>k);wishPool=[...shuffle(idx.filter(k=>have.has(k))),...shuffle(idx.filter(k=>!have.has(k)))]}
+  const k=wishPool.pop(); lastCardNew=!have.has(k); have.add(k); store.set(K_CARDS,[...have]);
+  return WISHES[k];
+}
+function card(label,style){
+  const w=wish(), n=store.get(K_CARDS,[]).length;
+  const badge=lastCardNew?`<span class="newcard">✨ новая в коллекции · ${n}/${WISHES.length}</span>`:'';
+  return `<div class="postcard"${style?` style="${style}"`:''}><small>${label}</small>${badge}<p>${w}</p></div>`;
+}
 const praise = () => (praisePool.length||(praisePool=shuffle(PRAISES)), praisePool.pop());
 const preload = c => {const i=new Image();i.src=flag(c)};
 
@@ -448,15 +470,13 @@ function intro(){
     <div>
       <span class="tag">✈ Посадочный талон</span>
       <h1 style="margin-top:10px">С днём рождения,<br><em>Катя!</em></h1>
-      <p class="lead">Тебя ждёт кругосветка: 20 стран, 3 этапа, флаги и факты, после которых хочется сказать «да ладно!». За каждую угаданную страну — штамп в паспорт.</p>
+      <p class="lead">Тебя ждёт кругосветка: 20 стран, 3 этапа, флаги и факты, после которых хочется сказать «да ладно!». За каждую угаданную страну — штамп в паспорт, а в полёте ждут открытки для коллекции.</p>
       <div class="pass-grid">
         <div><small>Пассажир</small><b>Катя</b></div>
         <div><small>Маршрут</small><b>Вокруг света</b></div>
-        <div><small>Класс</small><b>Лучшая подруга</b></div>
-        <div><small>Багаж</small><b>3 ♥ жизни</b></div>
       </div>
-      <div class="btn-row"><button class="btn btn-coral" data-act="start">Взлетаем ✈</button><button class="btn btn-ghost" data-act="passport">🛂 Мой паспорт</button></div>
-      <div class="meta">Открыто стран: ${passN} из 197${rec.length?` · Рекорд: ${rec[0].score} ⭐`:''}</div>
+      <div class="btn-row"><button class="btn btn-coral" data-act="start">Взлетаем ✈</button><button class="btn btn-ghost" data-act="passport">🛂 Паспорт и открытки</button></div>
+      <div class="meta">Стран в паспорте: ${passN} из 197 · Открыток: ${store.get(K_CARDS,[]).length} из ${WISHES.length}${rec.length?` · Рекорд: ${rec[0].score} ⭐`:''}</div>
     </div></div>`;
   ticket('Boarding pass', body);
 }
@@ -468,7 +488,7 @@ function stageScreen(){
   if(si>0){
     const prev=S.deck.map((r,k)=>({...r,k})).filter(r=>r.stage===si-1);
     post=`<div class="mini-stamps">${prev.map(r=>`<img src="${flag(r.c)}" alt="${name(r.c)}" class="${S.results[r.k]?'':'miss'}">`).join('')}</div>
-      <div class="postcard"><small>Открытка с пересадки</small><p>${wish()}</p></div>`;
+      ${card('Открытка с пересадки')}`;
   }
   const stops=STAGES.map((s,k)=>`<div class="stop ${k<si?'done':k===si?'now':''}"><span>${k<si?'✓':s.icon}</span>${s.title}</div>`).join('<div class="seg"></div>');
   ticket(`Этап ${si+1} из 3`,`<div class="stage">
@@ -607,7 +627,7 @@ function wishPopup(done,cb){
     <img class="wp-face" src="${FACE}" alt="">
     <span class="tag">💌 Открытка в полёте · ${done} из 20 стран</span>
     <h2 id="wpTitle">${praise()}</h2>
-    <div class="postcard"><small>Пожелание для Кати</small><p>${wish()}</p></div>
+    ${card('Пожелание для Кати')}
     <button class="btn btn-coral" data-act="wishgo">Летим дальше ✈</button></div>`;
   document.body.appendChild(m);
   S.afterWish=cb;
@@ -643,25 +663,40 @@ function finale(lost){
         <p>Пусть впереди будет столько же стран, сколько в этой игре, — и в каждой хорошая погода, вкусная еда и ощущение «я там, где нужно».</p>
         <p class="sign">Обнимаю крепко! 💙</p>
       </div>
-      <div class="postcard" style="margin:0 0 20px;transform:rotate(.6deg)"><small>И ещё одно пожелание</small><p>${wish()}</p></div>
-      <div class="btn-row"><button class="btn btn-coral" data-act="start">Ещё один рейс ↻</button><button class="btn btn-ghost" data-act="passport">🛂 Мой паспорт</button></div>
+      ${card('И ещё одно пожелание','margin:0 0 20px;transform:rotate(.6deg)')}
+      <div class="meta" style="margin:-8px 0 18px">💌 Открыток в коллекции: ${store.get(K_CARDS,[]).length} из ${WISHES.length}</div>
+      <div class="btn-row"><button class="btn btn-coral" data-act="start">Ещё один рейс ↻</button><button class="btn btn-ghost" data-act="passport">🛂 Паспорт</button><button class="btn btn-ghost" data-act="cards">💌 Открытки</button></div>
       <div class="records"><h3>Рекорды Кати</h3>${top.map((x,k)=>`<div class="rec ${x.id===entry.id?'me':''}"><span>${k+1}. ${x.date}</span><span>${x.score} ⭐</span></div>`).join('')}</div>
     </div></div>`);
   setTimeout(()=>{for(let k=0;k<3;k++)setTimeout(()=>burst(null),k*350)},200);
 }
 
-function passport(){
-  const have=new Set(store.get(K_PASS,[]));
+function passport(tab,demoCards){
+  tab=tab==='cards'?'cards':'stamps';
+  $('#modal')?.remove();
+  const have=new Set(store.get(K_PASS,[])), cards=demoCards||new Set(store.get(K_CARDS,[]));
   const sorted=[...CODES].sort((a,b)=>(have.has(b)-have.has(a))||name(a).localeCompare(name(b),'ru'));
+  const cardIdx=WISHES.map((_,k)=>k).sort((a,b)=>cards.has(b)-cards.has(a));
+  const allCards=cards.size>=WISHES.length;
   const m=document.createElement('div');m.className='modal';m.id='modal';
   m.innerHTML=`<div class="passport" role="dialog" aria-modal="true" aria-label="Паспорт путешественницы">
     <header><h2>🛂 Паспорт Кати</h2><button class="x" data-act="close" aria-label="Закрыть">✕</button></header>
-    <div style="font-weight:800;opacity:.85">${have.size>=197?'🏆 Все 197 стран открыты — ты настоящая королева флагов! Играть можно и дальше: факты и пожелания каждый раз новые.':`Открыто ${have.size} из 197 стран. Каждая угаданная страна ставит штамп навсегда, а новые рейсы чаще ведут туда, где ты ещё не была.`}</div>
+    <div class="ptabs" role="tablist">
+      <button role="tab" class="${tab==='stamps'?'on':''}" data-act="passport">🚩 Штампы ${have.size}/197</button>
+      <button role="tab" class="${tab==='cards'?'on':''}" data-act="cards">💌 Открытки ${cards.size}/${WISHES.length}</button>
+    </div>
+    ${tab==='stamps'?`
+    <div class="pnote">${have.size>=197?'🏆 Все 197 стран открыты — ты настоящая королева флагов! Играть можно и дальше: факты и пожелания каждый раз новые.':'Каждая угаданная страна ставит штамп навсегда, а новые рейсы чаще ведут туда, где ты ещё не была.'}</div>
     <div class="bar"><i style="width:${have.size/197*100}%"></i></div>
-    <div class="pgrid">${sorted.map(c=>`<img loading="lazy" src="${flag(c)}" alt="${name(c)}" title="${name(c)}" class="${have.has(c)?'':'no'}">`).join('')}</div></div>`;
+    <div class="pgrid">${sorted.map(c=>`<img loading="lazy" src="${flag(c)}" alt="${name(c)}" title="${name(c)}" class="${have.has(c)?'':'no'}">`).join('')}</div>`
+    :`
+    <div class="pnote">${allCards?'🏆 Вся коллекция собрана! Перечитывай, когда захочется тепла.':'Открытки приходят в полёте, на пересадках и в финале. Новые выпадают в первую очередь — собери все!'}</div>
+    <div class="bar"><i style="width:${cards.size/WISHES.length*100}%"></i></div>
+    <div class="cgrid">${cardIdx.map(k=>cards.has(k)?`<div class="cg"><small>№ ${k+1}</small>${WISHES[k]}</div>`:`<div class="cg locked"><span>✉️</span><small>№ ${k+1} · ещё в пути</small></div>`).join('')}</div>`}
+  </div>`;
   document.body.appendChild(m);
   m.addEventListener('click',e=>{if(e.target===m)m.remove()});
-  m.querySelector('.x').focus();
+  m.querySelector('.ptabs .on').focus();
 }
 
 /* ════════ эффекты ════════ */
@@ -687,7 +722,7 @@ document.addEventListener('click',e=>{
   if(a.dataset.tf) return answerFact(a.dataset.tf==='1');
   if(a.dataset.jump) return demoJump(a.dataset.jump);
   if(a.dataset.ver) return setVer(a.dataset.ver);
-  ({start, go:flagScreen, hint:useHint, next, passport, wishgo:closeWish, close:()=>$('#modal')?.remove()})[a.dataset.act]?.();
+  ({start, go:flagScreen, hint:useHint, next, passport:()=>passport('stamps'), cards:()=>passport('cards'), wishgo:closeWish, close:()=>$('#modal')?.remove()})[a.dataset.act]?.();
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('#modal')) return $('#modal').dataset.kind==='wish'?closeWish():$('#modal').remove();
@@ -710,6 +745,7 @@ function demoJump(s){
   setVer('v2'); $('#modal')?.remove();
   if(s==='intro'){S=null;return intro()}
   if(s==='passport'){if(!S)intro();return passport()}
+  if(s==='cards'){if(!S)intro();return passport('cards',new Set([0,3,4,6,12,15,20,27,33]))}
   newTrip();
   const fill=n=>{for(let k=0;k<n;k++){S.results[k]=Math.random()<.8}S.i=n;S.flagsOk=Math.round(n*.8);S.factsOk=Math.round(n*.7);S.score=n*120;S.best=Math.min(n,6)};
   if(s==='stage') return stageScreen();
